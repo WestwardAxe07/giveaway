@@ -3,105 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enter to Win</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <title>Enter to Win – Foulkes Electrical</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy: #0f1e35;
-      --gold: #c9a84c;
-      --gold-light: #e8c97a;
-      --cream: #faf8f4;
-      --muted: #6b7280;
-      --border: #e2ddd5;
-      --white: #ffffff;
-      --success: #2d6a4f;
+      --fe-navy:   #1a2b4a;
+      --fe-blue:   #003087;
+      --fe-red:    #F1C400;
+      --fe-light:  #f4f6f9;
+      --fe-border: #d6dde8;
+      --fe-muted:  #6b7585;
+      --fe-white:  #ffffff;
+      --fe-success:#2d6a4f;
+      --fe-text:   #1c2333;
     }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: var(--fe-light);
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(201,168,76,0.07) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(15,30,53,0.05) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.08);
+    /* ── Top bar matching site header ── */
+    .site-bar {
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
+      background: var(--fe-blue);
+      border-radius: 10px 10px 0 0;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-bar a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .site-bar img {
+      height: auto;
+      width: 50%;
+      max-width: 100%;
+    }
+
+    .site-bar .tagline {
+      font-size: 0.8vw;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.03em;
+      text-align: right;
+      line-height: 1.5;
+      max-width: 45%;
+      word-break: keep-all;
+    }
+
+    /* ── Red accent strip ── */
+    .accent-strip {
+      width: 100%;
+      max-width: 520px;
+      height: 4px;
+      background: var(--fe-red);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--fe-white);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
       overflow: hidden;
-      animation: fadeUp 0.5s ease both;
+      animation: fadeUp 0.45s ease both;
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    /* ── Card header ── */
     .card-header {
-      background: var(--navy);
-      padding: 2.2rem 2.5rem 2rem;
+      background: var(--fe-blue);
+      padding: 1.8rem 2rem 1.6rem;
       position: relative;
-      overflow: hidden;
-    }
-
-    .card-header::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(201,168,76,0.4);
-      border-radius: 100px;
-      padding: 0.25rem 0.75rem;
-      margin-bottom: 0.9rem;
+      color: var(--fe-white);
+      background: var(--fe-red);
+      border-radius: 4px;
+      padding: 0.22rem 0.65rem;
+      margin-bottom: 0.75rem;
     }
 
     .card-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 0.5rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--fe-white);
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
     }
 
     .card-header p {
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
       font-weight: 300;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .card-body { padding: 2rem 2.5rem 2.5rem; }
+    /* ── Form body ── */
+    .card-body { padding: 1.75rem 2rem 2.25rem; }
 
     .form-group {
-      margin-bottom: 1.25rem;
-      animation: fadeUp 0.5s ease both;
+      margin-bottom: 1.15rem;
+      animation: fadeUp 0.4s ease both;
     }
     .form-group:nth-child(1) { animation-delay: 0.05s; }
     .form-group:nth-child(2) { animation-delay: 0.10s; }
@@ -110,102 +138,127 @@
 
     label {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 0.45rem;
+      color: var(--fe-navy);
+      margin-bottom: 0.4rem;
     }
 
     input {
       width: 100%;
-      padding: 0.75rem 1rem;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      color: var(--navy);
-      background: var(--white);
+      padding: 0.72rem 0.95rem;
+      border: 1.5px solid var(--fe-border);
+      border-radius: 6px;
+      font-family: 'Open Sans', Arial, sans-serif;
+      font-size: 0.92rem;
+      color: var(--fe-text);
+      background: var(--fe-white);
       transition: border-color 0.2s, box-shadow 0.2s;
       outline: none;
     }
-    input::placeholder { color: #b0aaa0; }
+    input::placeholder { color: #b2bac8; }
     input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+      border-color: var(--fe-blue);
+      box-shadow: 0 0 0 3px rgba(0,48,135,0.10);
     }
 
     .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--fe-muted);
+      margin-top: 0.3rem;
     }
 
+    /* ── Submit button ── */
     .submit-btn {
       width: 100%;
-      margin-top: 1.75rem;
-      padding: 0.9rem;
-      background: var(--navy);
-      color: var(--white);
+      margin-top: 1.5rem;
+      padding: 0.85rem;
+      background: var(--fe-red);
+      color: var(--fe-navy);
       border: none;
-      border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
+      border-radius: 6px;
+      font-family: 'Open Sans', Arial, sans-serif;
       font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
       transition: background 0.2s, transform 0.1s;
     }
-    .submit-btn:hover { background: #162d4e; }
+    .submit-btn:hover  { background: #d9af00; }
     .submit-btn:active { transform: scale(0.99); }
-    .submit-btn::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-    }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .success-state {
-      display: none;
-      text-align: center;
-      padding: 2.5rem 2.5rem 3rem;
-      animation: fadeUp 0.4s ease both;
-    }
-    .success-icon {
-      width: 60px; height: 60px;
-      background: #e8f5ee;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.2rem;
-    }
-    .success-icon svg { width: 28px; height: 28px; stroke: var(--success); }
-    .success-state h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
-    .success-state p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
-
+    /* ── Error message ── */
     .error-msg {
       display: none;
       font-size: 0.8rem;
       color: #c0392b;
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       text-align: center;
       background: #fdf0ef;
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 0.5rem 0.75rem;
     }
 
+    /* ── Success state ── */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 2rem 3rem;
+      animation: fadeUp 0.4s ease both;
+    }
+    .success-icon {
+      width: 58px; height: 58px;
+      background: #e6f4ec;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.1rem;
+    }
+    .success-icon svg { width: 26px; height: 26px; stroke: var(--fe-success); }
+    .success-state h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--fe-navy);
+      margin-bottom: 0.45rem;
+    }
+    .success-state p {
+      font-size: 0.88rem;
+      color: var(--fe-muted);
+      line-height: 1.6;
+    }
+    .success-state .back-link {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--fe-blue);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .success-state .back-link:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    .card-footer {
+      background: var(--fe-light);
+      border-top: 1px solid var(--fe-border);
+      padding: 0.7rem 2rem;
+      font-size: 0.7rem;
+      color: var(--fe-muted);
+      text-align: center;
+    }
+    .card-footer a {
+      color: var(--fe-blue);
+      text-decoration: none;
+    }
+    .card-footer a:hover { text-decoration: underline; }
+
+    /* ── Spinner ── */
     .spinner {
       display: inline-block;
-      width: 15px; height: 15px;
+      width: 14px; height: 14px;
       border: 2px solid rgba(255,255,255,0.4);
       border-top-color: white;
       border-radius: 50%;
@@ -215,18 +268,35 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 500px) {
-      .card-header { padding: 1.8rem 1.5rem 1.6rem; }
-      .card-body, .success-state { padding: 1.5rem 1.5rem 2rem; }
+    @media (max-width: 480px) {
+      .card-header, .card-body, .success-state { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .site-bar { padding: 0.75rem 1.25rem; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Site header bar -->
+  <div class="site-bar">
+    <a href="https://www.foulkeselectrical.co.uk/" target="_blank" rel="noopener">
+      <img
+        src="https://www.foulkeselectrical.co.uk/media/logo/websites/1/Foulkes-Logo_1_.png"
+        alt="Foulkes Electrical Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+      />
+      <span style="display:none; color:#fff; font-size:1.1rem; font-weight:700; letter-spacing:0.02em;">Foulkes Electrical</span>
+    </a>
+    <span class="tagline">Home Entertainment<br>&amp; Kitchen Appliances</span>
+  </div>
+
+  <!-- Red accent strip -->
+  <div class="accent-strip"></div>
+
+  <!-- Main card -->
   <div class="card">
     <div class="card-header">
-      <div class="badge">✦ Giveaway</div>
-      <h1>Enter to Win</h1>
-      <p>Fill in your details and submit your guess for a chance to win.</p>
+<h1>Enter for your chance to win a £100 voucher</h1>
+      <p>Take your best guess at how many penguins are in the washing machine, pop in your details, and you're in.</p>
     </div>
 
     <div class="card-body" id="form-body">
@@ -240,7 +310,7 @@
       </div>
       <div class="form-group">
         <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+        <input type="tel" id="phone" placeholder="+44 7700 900 000" autocomplete="tel" />
       </div>
       <div class="form-group">
         <label for="guess">Your Guess</label>
@@ -259,7 +329,17 @@
         </svg>
       </div>
       <h2>Entry Received!</h2>
-      <p>Thanks for entering. We'll be in touch with the winner. Fingers crossed! 🤞</p>
+      <p>Thanks for entering. We'll be in touch with the winner.<br>Fingers crossed! 🤞</p>
+      <a class="back-link" href="https://www.foulkeselectrical.co.uk/" target="_blank" rel="noopener">
+        ← Back to Foulkes Electrical
+      </a>
+    </div>
+
+    <div class="card-footer">
+      © Foulkes Electrical &nbsp;|&nbsp;
+      <a href="https://www.foulkeselectrical.co.uk/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+      &nbsp;|&nbsp;
+      <a href="https://www.foulkeselectrical.co.uk/terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
     </div>
   </div>
 
@@ -297,16 +377,12 @@
       };
 
       try {
-        if (SHEET_URL === "YOUR_APPS_SCRIPT_URL") {
-          await new Promise(r => setTimeout(r, 900));
-        } else {
-          await fetch(SHEET_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        }
+        await fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
         document.getElementById('form-body').style.display = 'none';
         document.getElementById('success-state').style.display = 'block';
       } catch (e) {

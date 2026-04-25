@@ -286,7 +286,6 @@
       />
       <span style="display:none; color:#fff; font-size:1.1rem; font-weight:700; letter-spacing:0.02em;">Foulkes Electrical</span>
     </a>
-    <span class="tagline">Home Entertainment<br>&amp; Kitchen Appliances</span>
   </div>
 
   <!-- Red accent strip -->
@@ -307,10 +306,6 @@
       <div class="form-group">
         <label for="email">Email Address</label>
         <input type="email" id="email" placeholder="jane@example.com" autocomplete="email" />
-      </div>
-      <div class="form-group">
-        <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" placeholder="+44 7700 900 000" autocomplete="tel" />
       </div>
       <div class="form-group">
         <label for="guess">Your Guess</label>
@@ -334,7 +329,6 @@
         ← Back to Foulkes Electrical
       </a>
     </div>
-
     <div class="card-footer">
       © Foulkes Electrical &nbsp;|&nbsp;
       <a href="https://www.foulkeselectrical.co.uk/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
@@ -350,11 +344,9 @@
     function validate() {
       const name  = document.getElementById('name').value.trim();
       const email = document.getElementById('email').value.trim();
-      const phone = document.getElementById('phone').value.trim();
       const guess = document.getElementById('guess').value.trim();
       if (!name)  return "Please enter your name.";
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email.";
-      if (!phone) return "Please enter your phone number.";
       if (!guess) return "Please enter your guess.";
       return null;
     }
@@ -372,7 +364,6 @@
       const payload = {
         name:  document.getElementById('name').value.trim(),
         email: document.getElementById('email').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
         guess: document.getElementById('guess').value.trim(),
       };
 
